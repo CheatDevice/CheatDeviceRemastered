@@ -6995,8 +6995,11 @@ void *warp_out_water_veh(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
 
     case FUNC_APPLY:
       if( pcar && (pcar_type != VEHICLE_BOAT) && isVehicleInWater( pcar ) && (gametimer > timer)) {
-        Write(float, pcar+0x38, -500.0f); // let game take care of spawn point
-        timer = gametimer + 2000; // 2 sec
+        if ( GameManager.game == GTA_VCS && getVehicleID(pcar) != 170 ) // Splitz-6 ATV can drive (really slowly) on water
+        {
+          Write(float, pcar+0x38, -500.0f); // let game take care of spawn point
+          timer = gametimer + 2000; // 2 sec
+        }
       }
       break;
 
@@ -7044,7 +7047,7 @@ void *unlimited_ammo(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
       setPedAmmoForWeapon(pplayer, WEAPON_ASSAULT, 10000, 99999); // Assault
       setPedAmmoForWeapon(pplayer, WEAPON_ROCKET,  10000, 99999); // Rocket & Minigun
       setPedAmmoForWeapon(pplayer, WEAPON_SNIPER,  10000, 99999); // Sniper
-      // Breaks detonator :(
+      // TODO: Breaks detonator :(
       // setPedAmmoForWeapon(pplayer, WEAPON_CAMERA,  10000, 99999); // Photos (Detonator in VCS?)
       break;
 
