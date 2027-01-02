@@ -6704,8 +6704,8 @@ void *disable_textures(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
           continue;
 
         if( ValidMemAddress(Read(uaddr, offs)) ) { // if anything else found then list must have ended (fugly)
-          if( Read(bool, Read(uaddr, offs)) )
-            Write(bool, Read(uaddr, offs), false);
+          if( Read(byte, Read(uaddr, offs)) == 1 ) // Check if it's specifically a 1
+            Write(byte, Read(uaddr, offs), 0);
         } else break;
       }
 
