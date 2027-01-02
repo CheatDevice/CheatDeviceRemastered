@@ -4449,7 +4449,7 @@ void *fps_toggle(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaul
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) || callInfo.toggleItemManually ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) || callInfo.toggleItemManually ) {
         flag_draw_FPS = status = !status;
       } break;
 
@@ -4472,7 +4472,7 @@ void *mem_toggle(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaul
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_draw_MEM = status = !status;
       } break;
 
@@ -4496,7 +4496,7 @@ void *coords_toggle(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_draw_COORDS = status = !status;
       } break;
 
@@ -4539,9 +4539,9 @@ void *speedometer_toggle(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_draw_SPEEDO = status = !status;
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) { // SQUARE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) {
         real = !real;
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) ) { // LEFT
         unit = 0; // mp/h
@@ -4574,7 +4574,7 @@ void *debug_vars(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaul
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem)) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem)) {
         flag_draw_DBGVALS = status = !status;
       }
       break;
@@ -4713,7 +4713,7 @@ void *debug_monitor(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem)) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem)) {
         if( status ) {
           flag_draw_DEBUG = false;
           status = false;
@@ -4793,7 +4793,7 @@ void *cdr_freezegameinmenu(MenuItemFuncCallInfo callInfo, bool defaultStatus, in
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           setFreezeGame(OFF);
           state = 0;
@@ -4820,7 +4820,7 @@ void *cdr_allowuiblocking(MenuItemFuncCallInfo callInfo, bool defaultStatus, int
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)status;
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_ui_blocking = status = !status;
       } break;
     case FUNC_SET:
@@ -4841,7 +4841,7 @@ void *cdr_uselegend(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)status;
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_use_legend = status;
         showoptions = status ? 13 : 15;
         status = !status;
@@ -4865,7 +4865,7 @@ void *cdr_alternativefont(MenuItemFuncCallInfo callInfo, bool defaultStatus, int
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)status;
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_use_cataltfont = status = !status;
       } break;
     case FUNC_SET:
@@ -4883,7 +4883,7 @@ void *cdr_swapacceleration(MenuItemFuncCallInfo callInfo, bool defaultStatus, in
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)(Control.config.controlsOthers.AccelerateVehicle == INPUT_R);
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         Control.config.controlsOthers.AccelerateVehicle = Control.config.controlsOthers.AccelerateVehicle == INPUT_CROSS ? INPUT_R : INPUT_CROSS;
       } break;
     case FUNC_SET:
@@ -4902,7 +4902,7 @@ void *cdr_swapinteractbutton(MenuItemFuncCallInfo callInfo, bool defaultStatus, 
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)(status);
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
         SETCONTROLFROMSTATUS:
@@ -4929,7 +4929,7 @@ void *cdr_liveconfig(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)status;
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_use_liveconfig = status = !status;
       } break;
     case FUNC_SET:
@@ -4950,7 +4950,7 @@ void *cdr_showpopular(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 d
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)status;
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         category_index[CAT_ALIAS] = status = !status;
       } break;
     case FUNC_SET:
@@ -4970,7 +4970,7 @@ void *cdr_collapsecats(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)status;
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_coll_cats = status = !status;
         if( status ) {
           collapsecats_disable:
@@ -4996,7 +4996,7 @@ void *cdr_autostartmenu(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32
   switch( callInfo.callType ) {
     case FUNC_GET_STATUS: return (int*)status;
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_menu_start = status = !status;
       } break;
     case FUNC_SET:
@@ -5476,10 +5476,10 @@ void *bttncht_randomplayer(MenuItemFuncCallInfo callInfo, bool defaultStatus, in
     if( model == 8 ) model = 9; // skip crashing
     if( model == 69 ) model = 79;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         activateCheatCode(L, L, LEFT, L, L, RIGHT, SQUARE, TRIANGLE);
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // CIRCLE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         model = -1; // random
 
       } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) {
@@ -5672,10 +5672,10 @@ void *gamespeed(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
         speed += 0.1f;
         status = true;
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // CIRCLE
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         status = false;
         setGamespeed(1.0f);
 
@@ -5727,7 +5727,7 @@ void *fps_cap(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultVa
       return retbuf;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) { // disable
           fpscap_disable:
           if( addr_fpsCap > 0 ) {
@@ -5796,7 +5796,7 @@ void *neverfalloffbike(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         flag_neverfalloffbike = status = !status;
       } break;
 
@@ -5837,7 +5837,7 @@ void *teleporter(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaul
         if( GameManager.game == GTA_LCS && i < lcs_teleportersize ) i++;
         else if( i < vcs_teleportersize ) i++;
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         const Vector3D *teleport_position = GameManager.game == GTA_LCS ? &lcs_teleports[i].position : &vcs_teleports[i].position;
         SetPlayerPosition(teleport_position->x, teleport_position->y, teleport_position->z);
         closeMenu();
@@ -6019,7 +6019,7 @@ void *mission_select(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
         i++;
         // TODO: get missions number
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         /*
         LCS
 
@@ -6329,7 +6329,7 @@ void *menu_mission_selector(MenuItemFuncCallInfo callInfo, bool defaultStatus, i
       } else if ( Control.MenuDirectionalBeingHeld(INPUT_RIGHT) && i < lcs_buildingssize ) { // RIGHT
         i++;
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
 
         ///    ///    ///    ///    ///    ///
 
@@ -6562,7 +6562,7 @@ void *skip_intros(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       } break;
 
@@ -6599,7 +6599,7 @@ void *debug_loadscreens(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       } break;
 
@@ -6630,7 +6630,7 @@ void *random_loadscreens(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
       return (int*)status;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       } break;
 
@@ -6728,7 +6728,7 @@ void *disable_textures(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.OpenWithHexEditor) ) {
         #if HEXEDITOR
@@ -6769,7 +6769,7 @@ void *godmode(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultVa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) { // disable
           setPedHealthAndArmor(pplayer, (float)(getMaxHealthMultiplier()), (float)(getMaxArmorMultiplier()));
         }
@@ -6821,7 +6821,7 @@ void *powerjump(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
           Write(float, GTA_ADDR(pplayer, 0x74, 0x144), Read(float, pplayer) * speed);
 
           /// up-thrust
-          if( Control.BeingPressed(INPUT_SQUARE) ) // SQUARE pressed
+          if( Control.BeingPressed(INPUT_SQUARE) )
             Write(float, GTA_ADDR(pplayer, 0x98, 0x148), Read(float, GTA_ADDR(pplayer, 0x98, 0x148)) + 0.02f );
 
           /// turn
@@ -6834,7 +6834,7 @@ void *powerjump(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
       break;
 
     case FUNC_READ_INPUT:
-      if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       } break;
 
@@ -6868,7 +6868,7 @@ void *invisible(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         setPedInvisible(pplayer, status);
       } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.OpenWithHexEditor) ) {
@@ -6911,7 +6911,7 @@ void *ignored(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultVa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         setPedIgnoredByEveryone(pplayer, status);
       } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.OpenWithHexEditor) ) {
@@ -6957,7 +6957,7 @@ void *warp_out_water(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       } /*else if( Control.WasPressedThisFrame(Control.config.controlsMenu.OpenWithHexEditor) ) {
         #if HEXEDITOR
@@ -7004,7 +7004,7 @@ void *warp_out_water_veh(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       } break;
 
@@ -7052,7 +7052,7 @@ void *unlimited_ammo(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         if(!status) { // TODO: reset default values once (these are not the default ones though)
           setPedAmmoForWeapon(pplayer, WEAPON_GRENADE,   0, 200); // Grenades
@@ -7123,7 +7123,7 @@ void *heavy_player(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) { // disable
           heavyplayer_disable:
           if( pplayer == pplyrbckp && backup1 > 0) { // if backups were made -> set them back
@@ -7189,7 +7189,7 @@ void *heavy_vehicle(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           if( pcar && pcar_type != VEHICLE_BOAT ) { // in vehicle (not boat) -> reset to normal stats
             Write(float, pcar + 0xD0, Read(float, pcar+0xD0)/1000); //
@@ -7238,7 +7238,7 @@ void *powerbrake(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaul
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       }
       break;
@@ -7311,7 +7311,7 @@ void *nitro(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValu
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) { // reset
           /// Reset Exhaust Color
           if( exhaust_backup ) {
@@ -7384,11 +7384,11 @@ void *rocketboost(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
       } else if ( Control.MenuDirectionalBeingHeld(INPUT_RIGHT) && boost < 50 ) { // RIGHT
         boost++;
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // CIRCLE
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         boost = 0;
       }
 
-      else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) { // CIRCLE
+      else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) {
         disableInAirCheck = !disableInAirCheck;
       }
 
@@ -7450,7 +7450,7 @@ void *rocketboost(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
       } else if ( Control.MenuDirectionalBeingHeld(INPUT_RIGHT) && boost < 50 ) { // RIGHT
         boost++;
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // CIRCLE
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         boost = 0;
       }
 
@@ -7558,7 +7558,7 @@ void *untouchable(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       }
       break;
@@ -7601,10 +7601,10 @@ void *tank(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       }
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) { // SQUARE
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) {
         toggle = !toggle;
       }
       break;
@@ -7640,7 +7640,7 @@ void *driveonwater(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       }
       break;
@@ -7689,7 +7689,7 @@ void *automaticflipover(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       }
       break;
@@ -7743,7 +7743,7 @@ void *indestr_vehicle(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 d
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) { // reset
           setVehicleHealth(pcar, 1000.0f); // reset car health
           lastcar = 0;
@@ -7802,7 +7802,7 @@ void *lockdoors(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) { // reset
           if( pcar )
             setVehicleDoorsLocked(pcar, false); // reset
@@ -8081,7 +8081,7 @@ void *aim_of_death(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) )
         status = !status;
       break;
 
@@ -8183,7 +8183,7 @@ void *world_gravity(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       return retbuf;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = true;
         gravity_reverse = !gravity_reverse;
 
@@ -8291,7 +8291,7 @@ void *driveonwalls(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           if( pcar ) setVehicleGravityApplies(pcar, true); // restore gravity for vehicle
         }
@@ -8354,7 +8354,7 @@ void *vehicle_base_color(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
         }
 
         if( GameManager.game == GTA_VCS ) {
-          if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+          if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
             color_channel++; color_channel %= (sizeof(CRGBA) - 1);
             break;
           }
@@ -8416,7 +8416,7 @@ void *vehicle_stripe_color(MenuItemFuncCallInfo callInfo, bool defaultStatus, in
         }
 
         if( GameManager.game == GTA_VCS ) {
-          if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+          if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
             pos++; pos %= (sizeof(CRGBA) - 1);
             break;
           }
@@ -8486,7 +8486,7 @@ void *world_weather(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       return (void*)(GameManager.game == GTA_LCS ? weather_lcs[i] : weather_vcs[i]);
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status; // switch status
 
         if( !status ) CWeather_ReleaseWeather();
@@ -8536,7 +8536,7 @@ void *traffic_density(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 d
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         trafficdensity_disable:
         Write(float, global_trafficdensity + gp_, 1.0f); // float = 1.0
@@ -8596,7 +8596,7 @@ void *traffic_freeze(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         if( !status ) {
           base = vehicles_base;
@@ -8639,7 +8639,7 @@ void *peds_density(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         peddensity_disable:
         Write(uaddr, global_peddensity + gp_, 1.0f);
@@ -8707,7 +8707,7 @@ void *onmission(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
 
     case FUNC_READ_INPUT:
       if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
-        status = !status; // CROSS
+        status = !status;
 
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) ) { // LEFT
         if( status )
@@ -8766,7 +8766,7 @@ void *freeze_timers(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         freezetimers_disable:
         Write(byte, global_freezetimers, false); // normal
@@ -8839,9 +8839,8 @@ void *peds_killaiming(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 d
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
-
       }
       break;
 
@@ -8954,7 +8953,7 @@ void *peds_freeze(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
       }
       break;
@@ -9104,7 +9103,7 @@ void *unlimited_sprinting(MenuItemFuncCallInfo callInfo, bool defaultStatus, int
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           unlimsprint_disable:
           locked = false;
@@ -9114,7 +9113,7 @@ void *unlimited_sprinting(MenuItemFuncCallInfo callInfo, bool defaultStatus, int
         setUnlimitedSprintStatus(status);
       }
 
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) && status ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) && status ) {
         locked = !locked;
       }
 
@@ -9167,7 +9166,7 @@ void *unlimited_swimming(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           unlimswim_disable:
           locked = false;
@@ -9177,7 +9176,7 @@ void *unlimited_swimming(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
         setUnlimitedSwimStatus(status);
       }
 
-      else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) && status ) { // CROSS
+      else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) && status ) {
         locked = !locked;
       }
 
@@ -9230,7 +9229,7 @@ void *fireproof_cheat(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 d
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           fireproof_disable:
           locked = false;
@@ -9240,7 +9239,7 @@ void *fireproof_cheat(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 d
         setFireproofStatus(status);
       }
 
-      else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) && status ) { // CROSS
+      else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) && status ) {
         locked = !locked;
       }
 
@@ -9313,10 +9312,10 @@ void *wanted_level(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) { // SQUARE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) {
         SetMaxWantedLevel(stars);
 
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) && stars > 0 ) { // LEFT
@@ -9423,10 +9422,10 @@ void *walking_speed(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       return (void*)retbuf;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // SQUARE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         walkspd_mult = 1.00f;
         status = false;
 
@@ -9474,10 +9473,10 @@ void *pedwalking_speed(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
       return (void*)retbuf;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // SQUARE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         pedwalkspd_mult = 1.00f;
         status = false;
 
@@ -9544,7 +9543,7 @@ void *world_time(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaul
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           worldtime_disable:
           setClockFreeze(OFF);
@@ -9657,7 +9656,7 @@ void *world_liftcontrol(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           Write(int, global_bridgeState, 3); // to get back into cycle
           SetBridgeState(2);
@@ -9713,7 +9712,7 @@ void *world_realtimeclock(MenuItemFuncCallInfo callInfo, bool defaultStatus, int
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) {
           realtime_disable:
           status = false;
@@ -9725,7 +9724,7 @@ void *world_realtimeclock(MenuItemFuncCallInfo callInfo, bool defaultStatus, int
           setClockMultiplier(60000); // real time
         }
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) { // SQUARE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) {
         /// Set PSP SystemTime as Gametime
         sceRtcGetCurrentClockLocalTime(&timetest); // https://github.com/pspdev/pspsdk/blob/master/src/rtc/psprtc.h
         setClockTime((uint8)timetest.hour, (uint8)timetest.minute, (uint8)timetest.second);
@@ -9781,7 +9780,7 @@ void *no_cheating_warning(MenuItemFuncCallInfo callInfo, bool defaultStatus, int
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         Write(bool, global_cheatusedboolean + gp_, false);
         Write(usize, global_cheatusedcounter + gp_, 0);
         status = false;
@@ -9844,7 +9843,7 @@ void *traffic_radiostation(MenuItemFuncCallInfo callInfo, bool defaultStatus, in
       } else if( Control.MenuDirectionalBeingHeld(INPUT_RIGHT) ) { // RIGHT
         if( i < var_radios ) i++;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status; // switch status
       }
       break;
@@ -9913,7 +9912,7 @@ void *world_waterlevel(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
         setWaterLevel(level);
         status = true;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         if( status ) resetWaterLevel();
         else setWaterLevel(level);
 
@@ -10012,7 +10011,7 @@ void *world_waveheight(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
         level += 0.05f;
         status = true;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status; // switch status
 
       } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
@@ -10592,7 +10591,7 @@ void *teleport_next(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       return "";
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = true;
       } break;
 
@@ -11009,7 +11008,7 @@ void *up_button(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) && i > 0 ) { // LEFT
@@ -11060,7 +11059,7 @@ void *down_button(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) && i > 0) { // LEFT
@@ -11154,7 +11153,7 @@ void *touch_pedestrian(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) && i > 0 ) { // LEFT
@@ -11282,7 +11281,7 @@ void *touch_vehicle(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) && i > 0 ) { // LEFT
@@ -11348,7 +11347,7 @@ void *touch_object(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defa
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
       } else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) && i > 0 ) { // LEFT
@@ -11447,11 +11446,11 @@ void *markonmap(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
       break;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
         removeAllCustomMapIcons();
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) { // SQUARE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.RunAlternativeItemFunction) ) {
         if( j < 1 )
           j++; // adjust max options here
         else j = 0;
@@ -11569,10 +11568,10 @@ void *fieldofview(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
         fov += 1.0f;
         status = true;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         status = !status;
 
-      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // CIRCLE
+      } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         status = false;
         setFieldOfView(70.0f);
 
@@ -11821,11 +11820,11 @@ void *bmxjumpheight(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 def
         mult += 0.5f;
         status = true;
 
-      //} else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) { // CROSS
+      //} else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
         //status = !status;
         //if( !status ) mult = 1.0f;
 
-      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // CIRCLE
+      } else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         status = false;
         mult = 1.0f;
 
@@ -11909,7 +11908,7 @@ void *policechaseheli(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 d
       return (void*)retbuf;
 
     case FUNC_READ_INPUT:
-      if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) { // CIRCLE
+      if( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         status = false; // switch status
         pos = 1; // default id
 
@@ -12321,7 +12320,7 @@ void *test_switch(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defau
 
     case FUNC_READ_INPUT:
       if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
-        status = !status; // CROSS
+        status = !status;
 
       } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.OpenWithHexEditor) ) {
         #if HEXEDITOR
@@ -12393,7 +12392,7 @@ void *mp_test(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultVa
 
     case FUNC_READ_INPUT:
       if( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) ) {
-        status = !status; // CROSS
+        status = !status;
       } else if( Control.WasPressedThisFrame(Control.config.controlsMenu.OpenWithHexEditor) ) {
         #if HEXEDITOR
         //if( ValidMemAddress(savedatakey + gp_) ) {
