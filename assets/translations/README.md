@@ -16,7 +16,9 @@
 > [!WARNING]
 > Fellow reader,
 > Please do not work on this right now as **CheatDevice Remastered** has big on-going changes for the UI and all `.ini` files are outdated (even the sample one!)
+>
 > If you're really really stubborn and able to update them later when needed, go on...
+>
 > Otherwise, wait until all needed changes are made by us (I'll remove this message and notify, somewhere...)
 
 _Translation add-on made and readme written by **[@daniemun](https://github.com/daniemun)**_.
