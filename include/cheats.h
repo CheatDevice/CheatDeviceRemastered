@@ -241,7 +241,7 @@ extern void *fieldofview(MenuItemFuncCallInfo callInfo, bool defaultStatus, int3
 extern void *camera_topdown(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
 extern void *gamespeed(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
 extern void *dev_flag(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
-extern void *freeze_timers(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
+extern void *freeze_onscreen_timers(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
 extern void *onmission(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
 extern void *world_liftcontrol(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
 extern void *walking_speed(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue);
