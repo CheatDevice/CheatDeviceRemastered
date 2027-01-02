@@ -8748,13 +8748,13 @@ void *onmission(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 default
 }
 
 
-/** freeze_timers ********************************************************************************************
+/** freeze_onscreen_timers ********************************************************************************************
  *
  * Completion:
  *
  * Notes:
  **************************************************************************************************************************************/
-void *freeze_timers(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue) {
+void *freeze_onscreen_timers(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 defaultValue) {
   static bool status;
 
   switch( callInfo.callType ) {
