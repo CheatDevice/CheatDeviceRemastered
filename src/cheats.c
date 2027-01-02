@@ -6098,9 +6098,13 @@ static void mission_selector() {
   uaddr address = 0;
   usize main_size = Read(usize, global_MainScriptSize + gp_);
   uaddr script_space = Read(uaddr, global_ScriptSpace + gp_);
-  for(address = script_space; address < script_space + main_size; address++) {
-    if( *(u8char*)address == 'L' && *(u8char*)(address+1) == 'E' ) { // first because faster
-      if( strcmp("LEVSKIP", (u8str)address) ) {
+
+  const u8char LEVSKIP_str[] = "LEVSKIP";
+  const usize LEVSKIP_str_size = sizeof(LEVSKIP_str) - 1;
+
+  for(address = script_space; address + LEVSKIP_str_size < script_space + main_size; address++) {
+    if( *(u8char*)address == 'L' && *(u8char*)(address+1) == 'E' ) { // first chars because it's faster faster
+      if( strncmp((const u8str)address, LEVSKIP_str, LEVSKIP_str_size) == 0 ) {
         DEBUG_LOG("LEVSKIP found @ 0x%08X in mainscript", address - script_space);
 
         temp = address - script_space - 2; // 2 is opcode length
