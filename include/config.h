@@ -30,6 +30,17 @@
 
 #if CONFIG
 
+typedef enum : uint8
+{
+  CFGSTAT_NONE,
+  CFGSTAT_SAVING,
+  CFGSTAT_LOADING,
+  CFGSTAT_SIZE,
+} ConfigStatus;
+
+extern const u8str ConfigStatusStrings[CFGSTAT_SIZE];
+extern ConfigStatus currentConfigStatus;
+
 extern func_stat save_config();
 extern func_stat load_config();
 extern func_stat create_config();

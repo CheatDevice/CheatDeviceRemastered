@@ -60,10 +60,10 @@
 
 #if LOGGING
 #define PATCH_LOGGING       ON // Debug logging for detected patch locations only
-#define MEMORY_LOGGING      OFF // Log bad memory accesses to console
+#define MEMORY_LOGGING      ON // Log bad memory accesses to console
 #define USERSCRIPT_LOGGING  OFF // Debug logging for userscripts only
 #define GAME_LOGGING        OFF  // Display developer logs on screen + to console (LCS US v3.00 only)
-#define CONFIG_LOGGING      OFF // Config file related logs
+#define CONFIG_LOGGING      ON // Config file related logs
 #endif
 
 /**********************************************************************************************************************/
@@ -89,7 +89,9 @@
 #endif
 
 #if CONFIG
-#define PLUGIN_CONFIG_FILE            PLUGIN_ASSETS_PATH      PLUGIN_NAME ".cfg"
+#define PLUGIN_CONFIG_PATH            PLUGIN_ASSETS_PATH      "config/"
+#define PLUGIN_MENU_CONFIG_FILE       PLUGIN_CONFIG_PATH      "menu.cfg"      // Menu items config
+#define PLUGIN_CTRL_CONFIG_FILE       PLUGIN_CONFIG_PATH      "controls.ini"  // Menu controls config
 #endif
 
 #if NAMERESOLVE
@@ -298,7 +300,5 @@ extern void hex_marker_addx(uaddr address, usize size);
 extern void hex_marker_clear();
 
 #endif
-
-extern void free_alloc_mem_cdr();
 
 #endif

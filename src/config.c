@@ -105,41 +105,50 @@ VCHT
 
 ******************************************************************/
 
+const u8str ConfigStatusStrings[CFGSTAT_SIZE] =
+{
+  "None",
+  "Saving...",
+  "Loading...",
+};
 
-bool saveing = false; // my mutex flag thing
+ConfigStatus currentConfigStatus = CFGSTAT_NONE;
 
 static int save_thread(SceSize args UNUSED, void *argp UNUSED) {
-  DEBUG_LOG("%lu: save_thread()", getGametime());
+  DEBUG_LOG("%lu: save_thread running...", getGametime());
+
+  SceUID f1 = 0;
+  SceUID f2 = 0;
 
   /// the easy way
-  if( !doesFileExist(PLUGIN_CONFIG_FILE) ) { // no config file yet
+  if( !doesFileExist(PLUGIN_MENU_CONFIG_FILE) ) { // no config file yet
     int ret = create_config(); // fully generate it (SETT + Lxxx OR Vxxx parts only this way!)
     DEBUG_LOG("save_thread done easy way");
-    saveing = false;
-    sceKernelExitDeleteThread(0);
-    return ret;
+    goto FINISH_THREAD;
   }
 
   char tempfig[256];
 
   /// there is a config file! -> rename it to copy from later
-  snprintf(tempfig, sizeof(tempfig), PLUGIN_CONFIG_FILE "_");
-  sceIoRename(PLUGIN_CONFIG_FILE, tempfig);
-  sceIoRemove(PLUGIN_CONFIG_FILE); // to be sure?!
+  snprintf(tempfig, sizeof(tempfig), PLUGIN_MENU_CONFIG_FILE "_");
+  sceIoRename(PLUGIN_MENU_CONFIG_FILE, tempfig);
+
+  if ( doesFileExist(PLUGIN_MENU_CONFIG_FILE) ) // to be sure?! shouldn't happen at all (unless your custom emulator is crappy or the filesystem didn't allow it)
+    sceIoRemove(PLUGIN_MENU_CONFIG_FILE);
 
   /// generate a new one
   create_config(); // for current game (LCS or VCS)
 
   /// copy the other category parts from the backup and append to the new file (IF there are any!) (if Liberty City: append VCAT, VCHT etc..)
-  SceUID f1 = sceIoOpen(PLUGIN_CONFIG_FILE, PSP_O_WRONLY | PSP_O_APPEND, 0777);
-  SceUID f2 = sceIoOpen(tempfig, PSP_O_RDONLY, 0777);
+  f1 = sceIoOpen(PLUGIN_MENU_CONFIG_FILE, PSP_O_WRONLY | PSP_O_APPEND, 0777);
+  f2 = sceIoOpen(tempfig, PSP_O_RDONLY, 0777);
   if( f1 < 0 ) {
     ERROR_LOG("sceIoOpen f1 error (0x%08X)", f1);
-    goto save_error_exit;
+    goto FINISH_THREAD;
   }
   if( f2 < 0 ) {
     ERROR_LOG("sceIoOpen f2 error (0x%08X)", f2);
-    goto save_error_exit;
+    goto FINISH_THREAD;
   }
 
   /////////////////////////////////////////////////////////////////////////////
@@ -206,37 +215,38 @@ static int save_thread(SceSize args UNUSED, void *argp UNUSED) {
 
   ///////////////////////////////////
 
-  save_error_exit:
+  FINISH_THREAD:
 
-  sceIoClose(f1);
-  sceIoClose(f2);
-  sceIoRemove(tempfig);
+  if ( f1 >= 0 ) sceIoClose(f1);
+  if ( f2 >= 0 ) sceIoClose(f2);
+  if ( doesFileExist(tempfig) ) sceIoRemove(tempfig);
 
   //DEBUG_LOG("save_thread done");
 
-  saveing = false; // done
+  currentConfigStatus = CFGSTAT_NONE; // done
   sceKernelExitDeleteThread(0);
   return 0;
 }
 
 func_stat save_config() {
-  DEBUG_LOG("%lu: save_config(%s)", getGametime(), PLUGIN_CONFIG_FILE);
+  if ( currentConfigStatus != CFGSTAT_NONE )
+    return FUNC_ERROR; // Loading / Saving already!
 
-  ///////////////////////
-  if( !saveing ) { // only start thread if not running already
-    SceUID thid = sceKernelCreateThread("save_thread", save_thread, 0x18, 0x1000, PSP_THREAD_ATTR_USER, NULL);
-    if( thid < 0 ) {
-      ERROR_LOG("Could not create thread 0x%08X", thid);
+  DEBUG_LOG("save_config(%s)", PLUGIN_MENU_CONFIG_FILE);
+
+  SceUID thid = Threading_Create("CDR Save Config Thread", save_thread);
+
+  if( thid < 0 ) {
+    ERROR_LOG("Could not create thread 0x%08X", thid);
     // 0x80020190 = nomemory (for stackSize 0x10000)
-      //sceKernelSleepThread(); // TODO: ?
-      return thid;
-    }
-    saveing = true;
-    sceKernelStartThread(thid, 0, NULL);
+    // sceKernelSleepThread(); // TODO: ?
+    return thid;
   }
-  ///////////////////////
 
-  return FUNC_OK; //done
+  currentConfigStatus = CFGSTAT_SAVING;
+  sceKernelStartThread(thid, 0, NULL);
+
+  return FUNC_OK; // done
 }
 
 static void setHeader(SceUID file, int entries, int size, int type) {
@@ -273,7 +283,7 @@ int workBlock(SceUID file, int identifier, int mode) {
         //DEBUG_LOG("id 0x%04X", main_menu[i].conf_id);
 
         if( mode == 1 ) { /// "FUNC_GET_VALUE"
-          ret = (int)((MenuItemFunc)main_menu[i].function)(FUNC_CT(FUNC_GET_VALUE), false, 0);
+          ret = (int)(main_menu[i].function)(FUNC_CT(FUNC_GET_VALUE), false, 0);
           //DEBUG_LOG("ret = 0x%08X", ret);
           if( ret > 0 )
             writeValue(file, main_menu[i].conf_id, ret);  // only positive values will be saved (if 0 its default and doesn't need to be saved in ini) ...
@@ -325,11 +335,11 @@ static int writeMemory(SceUID file, int start, int slots, int size) {
   */
 
 func_stat create_config() {
-  DEBUG_LOG("%lu: create_config(%s)", getGametime(), PLUGIN_CONFIG_FILE);
+  DEBUG_LOG("%lu: create_config(%s)", getGametime(), PLUGIN_MENU_CONFIG_FILE);
 
   int ret, counter;
 
-  SceUID file = sceIoOpen(PLUGIN_CONFIG_FILE, PSP_O_WRONLY | PSP_O_CREAT | PSP_O_TRUNC, 0777);
+  SceUID file = sceIoOpen(PLUGIN_MENU_CONFIG_FILE, PSP_O_WRONLY | PSP_O_CREAT | PSP_O_TRUNC, 0777);
   if( file < 0 ) {
     ERROR_LOG("sceIoOpen error (0x%08X)", file);
     return FUNC_ERROR; // error
@@ -489,27 +499,29 @@ static int getValueFromConfigFor(SceUID file, const char *magic, short id) {
 }
 
 
-func_stat load_config() { // loads menu defaults if config value not found (do we want that?)
-  CONFIG_LOG("load_config()");
+static int load_thread(SceSize args UNUSED, void *argp UNUSED) { // loads menu defaults if config value not found (do we want that?)
+  DEBUG_LOG("%lu: load_thread running...", getGametime());
+  
+  int ret;
 
   char tempfig[256];
-  snprintf(tempfig, sizeof(tempfig), PLUGIN_CONFIG_FILE "_");
+  snprintf(tempfig, sizeof(tempfig), PLUGIN_MENU_CONFIG_FILE "_");
+
   if( doesFileExist(tempfig) ) { // if this (sill) exists, user probably exited game before saving was done
     ERROR_LOG("found bad config");
     sceIoRemove(tempfig);
-    sceIoRemove(PLUGIN_CONFIG_FILE);
-    return FUNC_ERROR;
+    sceIoRemove(PLUGIN_MENU_CONFIG_FILE);
+    goto FINISH_THREAD;
   }
 
-  int ret;
 
-  SceUID file = sceIoOpen(PLUGIN_CONFIG_FILE, PSP_O_RDONLY, 0777);
+  SceUID file = sceIoOpen(PLUGIN_MENU_CONFIG_FILE, PSP_O_RDONLY, 0777);
   if( file < 0 ) {
-    ERROR_LOG("sceIoOpen(%s) error 0x%08X", PLUGIN_CONFIG_FILE, file);
-    return FUNC_ERROR; // error
+    ERROR_LOG("sceIoOpen(%s) error 0x%08X", PLUGIN_MENU_CONFIG_FILE, file);
+    goto FINISH_THREAD;
   }
 
-  for( array_uidx i = 0; i < main_menu_size; i++ ) {
+  for( array_uidx i = 0; (i < main_menu_size); i++ ) {
     if( (GameManager.game == GTA_LCS && main_menu[i].LC) || (GameManager.game == GTA_VCS && main_menu[i].VC) ) { // only if this is meant for the game version
 
       if( main_menu[i].def_stat != -1 ) {
@@ -544,7 +556,7 @@ func_stat load_config() { // loads menu defaults if config value not found (do w
           ret = getValueFromConfigFor(file, GameManager.game == GTA_LCS ? "LEDT" : "VEDT", main_menu[i].conf_id);
           if( ret == -1 ) // value not found..
             ret = 0; // ..pass zero to set as default for those
-          ((MenuItemFunc)main_menu[i].function)(FUNC_CT(FUNC_SET), ret, 0);
+          main_menu[i].function(FUNC_CT(FUNC_SET), ret, 0);
         }
       }
     }
@@ -604,7 +616,31 @@ func_stat load_config() { // loads menu defaults if config value not found (do w
 
   CONFIG_LOG("all done");
 
+  FINISH_THREAD:
+  currentConfigStatus = CFGSTAT_NONE; // done
+  sceKernelExitDeleteThread(0);
   return FUNC_OK; // success
+}
+
+func_stat load_config() {
+  if ( currentConfigStatus != CFGSTAT_NONE )
+    return FUNC_ERROR; // Loading / Saving already!
+  
+  DEBUG_LOG("load_config(%s)", PLUGIN_MENU_CONFIG_FILE);
+
+  SceUID thid = Threading_Create("CDR Load Config Thread", load_thread);
+
+  if( thid < 0 ) {
+    ERROR_LOG("Could not create thread 0x%08X", thid);
+    // 0x80020190 = nomemory (for stackSize 0x10000)
+    //sceKernelSleepThread(); // TODO: ?
+    return thid;
+  }
+
+  currentConfigStatus = CFGSTAT_LOADING;
+  sceKernelStartThread(thid, 0, NULL);
+
+  return FUNC_OK; // done
 }
 
 func_stat load_config_block(const u8str magic, uaddr address) {
@@ -616,7 +652,7 @@ func_stat load_config_block(const u8str magic, uaddr address) {
   if( !ValidMemAddress(address) )
     return FUNC_ERROR;
 
-  SceUID file = sceIoOpen(PLUGIN_CONFIG_FILE, PSP_O_RDONLY, 0777);
+  SceUID file = sceIoOpen(PLUGIN_MENU_CONFIG_FILE, PSP_O_RDONLY, 0777);
   if( file < 0 ) {
     ERROR_LOG("sceIoOpen error (0x%08X)", file);
     return FUNC_ERROR; // error

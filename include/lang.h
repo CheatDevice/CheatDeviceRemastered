@@ -75,6 +75,15 @@ typedef struct
 
 extern u8str _t(const u8str string);
 
+typedef enum : uint8
+{
+  LANG_NONE,
+  LANG_LOADING,
+  LANG_LOADED,
+} LanguageThreadStatus;
+
+extern LanguageThreadStatus currLangThreadStatus;
+
 extern void langTableSetup(LangID langID);
 extern void langTableUpdate(LangID langID);
 

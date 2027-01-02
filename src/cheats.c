@@ -2300,6 +2300,16 @@ bool PatchLCS(uaddr addr) { //Liberty City Stories
     return true;
   }
 
+  // found by claude 5.6 (not needed)
+  // if ( !GTA_ExitCallback && _lw(addr + 0x1C) == 0x02002025 && _lw(addr + 0x2C) == 0x02202025 &&
+  //   _lw(addr + 0x48) == 0x02002025 && _lw(addr + 0x54) == 0x00001025 && _lw(addr + 0x64) == 0x03E00008 )
+  // {
+  //   PATCH_LOG("0x%08X (0x%08X) -> ExitCallback", FROMTEXTADDR(addr), addr);
+  //   HIJACK_FUNCTION(addr, GTA_ExitCallback_Patched, GTA_ExitCallback);
+
+  //   return true;
+  // }
+
   return false;
 }
 
@@ -3649,6 +3659,17 @@ bool PatchVCS(uaddr addr) { // Vice City Stories
     return true;
   }
 
+  // found by claude 5.6, the function has a signature too similar to others (not needed)
+  // if ( !GTA_ExitCallback && _lw(addr + 0x00) == 0x27BDFFF0 && _lw(addr + 0x04) == 0xAFBF0000 &&
+  //    _lw(addr + 0x10) == 0x00001025 && _lw(addr + 0x18) == 0x03E00008 && _lw(addr + 0x20) == 0x27BDFFF0 &&
+  //    _lw(addr + 0x24) == 0xAFBF0000 && _lh(addr + 0x2E) == 0x8F84 )
+  // {
+  //   PATCH_LOG("0x%08X (0x%08X) -> ExitCallback", FROMTEXTADDR(addr), addr);
+  //   HIJACK_FUNCTION(addr, GTA_ExitCallback_Patched, GTA_ExitCallback);
+
+  //   return true;
+  // }
+
   return false;
 }
 
@@ -3772,7 +3793,7 @@ SceInt64 sceKernelGetSystemTimeWidePatched(void) { // LCS & VCS
 
 
     #if CONFIG
-    if( doesFileExist(PLUGIN_CONFIG_FILE) )
+    if( doesFileExist(PLUGIN_MENU_CONFIG_FILE) )
       load_config(); // load config
     #endif
 
@@ -4033,7 +4054,7 @@ void cWorldStream_Render_Patched(void *this, int mode) { // World is rendered ->
     if ( gametimer >= 1000 )
     {
       #if LANG
-      if ( pluginMemory.ExtraMemory )
+      if ( pluginMemory.ExtraMemory ) // We need to have sufficient memory!
       {
         static bool lang_ran = false;
         if (!lang_ran)
@@ -5005,6 +5026,10 @@ void *cdr_changelang(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
     case FUNC_GET_VALUE:
       return (int*)langID;
 
+    case FUNC_CHECK:
+      status = currLangThreadStatus != LANG_LOADING && (currLanguageID == langID);
+      break;
+
     case FUNC_GET_STRING:
 
       // Lang files not found
@@ -5025,23 +5050,19 @@ void *cdr_changelang(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
     case FUNC_READ_INPUT:
       if ( Control.WasPressedThisFrame(Control.config.controlsMenu.InteractItem) && currLanguageID != langID ) {
         langTableUpdate(langID);
-        status = true;
       }
 
       else if( Control.MenuDirectionalBeingHeld(INPUT_LEFT) && langID > 0 && ( main_file_table && main_file_table->size > 1 )) {
         langID--;
-        status = (currLanguageID == langID);
       }
 
       else if ( Control.MenuDirectionalBeingHeld(INPUT_RIGHT) && main_file_table && (usize)langID < main_file_table->size-1 ) {
         langID++;
-        status = (currLanguageID == langID);
       }
 
       else if ( Control.WasPressedThisFrame(Control.config.controlsMenu.DisableItem) ) {
         langID = LANG_ENGLISH;
         langTableUpdate(langID);
-        status = true;
       }
       break;
 
@@ -5053,7 +5074,6 @@ void *cdr_changelang(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 de
         langID = LANG_ENGLISH;
       }
       currLanguageID = langID;
-      status = true;
       break;
 
     default:
@@ -5129,11 +5149,9 @@ void *menu_load_config(MenuItemFuncCallInfo callInfo, bool defaultStatus, int32 
 static void exit_game() {
   INFO_LOG("%lu: exit_game()", getGametime());
 
-  /// TODO: needs a save_thread still running check probably
   flag_use_liveconfig = false; // in case its true
   closeMenu(); // config will not be saved now
 
-  free_alloc_mem_cdr();
   sceKernelExitGame();
 }
 

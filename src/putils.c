@@ -32,6 +32,7 @@
 #include "putils.h"
 #include "main.h"
 #include "logs.h"
+#include "memory.h"
 
 extern u8str file_log;
 extern const u8str basefolder;
@@ -395,6 +396,12 @@ void DataPool_ResetPtr(DataPool *pool)
     return;
 
   pool->used = 0;
+}
+
+SceUID Threading_Create(const u8str name, SceKernelThreadEntry entry)
+{
+  // These args work fine
+  return sceKernelCreateThread(name, entry, 24, KiB(8), PSP_THREAD_ATTR_USER, NULL);
 }
 
 // TODO: Remove this (it's here cause of lm shit -_-)

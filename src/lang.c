@@ -297,16 +297,17 @@ static void ReadTranslationsFromINI(LangHashTable *table, const u8str INISection
 
 void langTableUpdate(LangID langID)
 {
+  if ( currLangThreadStatus == LANG_LOADING )
+    return; // Do not run it while still loading!
+  
   translatedStringsLength = 0;
 
   if (main_lang_table) {
-    // Avoid mem leaks
     langTableFree(main_lang_table);
     main_lang_table = NULL;
   }
 
   if (main_file_table) {
-    // Avoid mem leaks
     langFileTableFree(main_file_table);
     main_file_table = NULL;
   }
@@ -314,21 +315,50 @@ void langTableUpdate(LangID langID)
   langTableSetup(langID);
 }
 
-void langTableSetup(LangID langID)
+LanguageThreadStatus currLangThreadStatus = LANG_NONE;
+
+static int langTableSetupThread(SceSize argc, void *argp)
 {
-  currLanguageID = langID;
+  INFO_LOG("langTableSetupThread running...");
+  currLangThreadStatus = LANG_LOADING;
 
   main_lang_table = langTableCreate();
-  if ( !main_lang_table ) return;
+  if ( !main_lang_table )
+    goto FINISH_THREAD;
 
   langFileTableSearch();
-  if ( !main_file_table || main_file_table->size == 1 ) return;
+  if ( !main_file_table || main_file_table->size == 1 )
+    goto FINISH_THREAD;
 
   // If current language is English (lang and file tables still need to be created)
-  if ( langID == LANG_ENGLISH ) return;
+  if ( currLanguageID == LANG_ENGLISH )
+    goto FINISH_THREAD;
 
-  ReadTranslationsFromINI(main_lang_table, "GENERAL", langID);
-  ReadTranslationsFromINI(main_lang_table, BOOLGTA_NAME, langID);
+  ReadTranslationsFromINI(main_lang_table, "GENERAL", currLanguageID);
+  ReadTranslationsFromINI(main_lang_table, BOOLGTA_NAME, currLanguageID);
+
+  FINISH_THREAD:
+  currLangThreadStatus = LANG_LOADED;
+  sceKernelExitDeleteThread(0);
+  return FUNC_OK;
+}
+
+void langTableSetup(LangID langID)
+{
+  if ( currLangThreadStatus == LANG_LOADING )
+    return; // Do not run it while still loading!
+  
+  currLanguageID = langID;
+
+  SceUID thid = Threading_Create("CDR Language Setup Thread", langTableSetupThread);
+  if (thid < 0)
+  {
+    ERROR_LOG("sceKernelCreateThread returned error: 0x%08X", thid);
+    return;
+  }
+
+  INFO_LOG("Starting Language Setup Thread...");
+  sceKernelStartThread(thid, 0, NULL);
 }
 
 #endif

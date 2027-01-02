@@ -145,6 +145,8 @@ typedef struct {
 extern void *DataPool_InsertData(DataPool *pool, const void *data, usize dataSize);
 extern void DataPool_ResetPtr(DataPool *pool);
 
+extern SceUID Threading_Create(const u8str name, SceKernelThreadEntry entry);
+
 // TODO: Remove this (it's here cause of lm shit -_-)
 // For now, don't take this off
 extern int errno;

@@ -5010,6 +5010,16 @@ static void showRadar() { // only show if it was enabled before
 void draw() { // called by hijacked game function
   flag_menu_show = true; // menu is allowed
 
+  #if LANG
+  // Do not draw anything else! As all languages strings are dynamically allocated,
+  // if we try to read them after they were freed in langTableUpdate, crashes can happen!
+  if ( currLangThreadStatus == LANG_LOADING )
+  {
+    drawStringNoT(ALIGN_FREE, FONT_DIALOG, SIZE_NORMAL, SHADOW_ON, 10.0f, 10.0f, WHITE, "Loading language...");
+    return; 
+  }
+  #endif
+
   float watermarkTextY = 0.0f;
   /// add 'watermark'
   // #if PREVIEW
@@ -5187,14 +5197,10 @@ void draw() { // called by hijacked game function
     drawStringNoT(textboxShowing ? ALIGN_RIGHT : ALIGN_FREE, FONT_DIALOG, SIZE_NORMAL, SHADOW_OFF, position.x, position.y + (flag_draw_MEM ? row_spacing : 0), fps < 57.0f ? (fps < 27.0f ? (fps < 20.0f ? (fps < 15.0f ? RED : ORANGE) : YELLOW) : GREEN) : CYAN, "%.0f", fps);
   }
 
-
-  /// Config saveing
-  #if DEBUG
-  extern bool saveing;
-  if( saveing )
-    drawStringNoVarg(ALIGN_FREE, FONT_DIALOG, SIZE_NORMAL, SHADOW_OFF, 18.0f, 15.0f, WHITE, "Saving config..");
-  #endif
-
+#if CONFIG
+  if( currentConfigStatus != CFGSTAT_NONE )
+    drawStringNoVarg(ALIGN_RIGHT, FONT_DIALOG, SIZE_NORMAL, SHADOW_OFF, 469.f, 195.f, WHITE, ConfigStatusStrings[currentConfigStatus]);
+#endif
 
   /// Coordinates (when enabled)
   if( flag_draw_COORDS &&
@@ -5275,6 +5281,11 @@ hold_buttons    = for scrolling
 void buttonInput() // called by hijacked game function
 {
   Control.Update();
+
+#if LANG
+  if ( currLangThreadStatus == LANG_LOADING )
+    return; // It's better to not let the user control the menu while languages are loading...
+#endif
 
   if( flag_menu_running ) { // menu is open
 
@@ -6042,12 +6053,14 @@ static func_stat patch() {
 
     DEBUG_LOG("%s found! Starting name_resolver thread", buffer);
 
-    SceUID thid = sceKernelCreateThread("name_resolver", name_resolver, 0x18, 0x1000, PSP_THREAD_ATTR_USER, NULL);
-    if( thid < 0 ) {
-      ERROR_LOG("Could not create thread");
-      sceKernelSleepThread();
+    SceUID thid = Threading_Create("CDR Name Resolver Thread", name_resolver);
+
+    if ( thid < 0 ) {
+      ERROR_LOG("Could not create thread: 0x%08X", thid);
+    } else
+    {
+      sceKernelStartThread(thid, 0, NULL);
     }
-    sceKernelStartThread(thid, 0, NULL);
   }
   #endif
 
@@ -6076,11 +6089,11 @@ static func_stat patch() {
   return FUNC_OK; //success
 }
 
-static const uint32 gamePatchingThreadWait = tousec(1); // 1 second
+static const uint32 GamePatchingThreadWait = tousec(1); // 1 second
 static int GamePatchingThread(SceSize args, void *argp)
 {
   DEBUG_LOG("Waiting some time before staring patch...");
-  sceKernelDelayThread(gamePatchingThreadWait);
+  sceKernelDelayThread(GamePatchingThreadWait);
 
   DEBUG_LOG("Wait is over! Patching!");
 
@@ -6111,7 +6124,7 @@ static int GamePatchingThread(SceSize args, void *argp)
 
 func_stat RunGamePatchingThread()
 {
-  SceUID thid = sceKernelCreateThread("CDR Game Patching Thread", GamePatchingThread, 24, 0x1000, PSP_THREAD_ATTR_USER, NULL);
+  SceUID thid = Threading_Create("CDR Game Patching Thread", GamePatchingThread);
   if (thid < 0)
   {
     ERROR_LOG("sceKernelCreateThread returned error: 0x%08X", thid);
@@ -6214,9 +6227,9 @@ int module_start(SceSize args UNUSED, void *argp UNUSED) {
 
   /// config init
   #if CONFIG
-  if ( doesFileExist(PLUGIN_CONFIG_FILE) )
+  if ( doesFileExist(PLUGIN_MENU_CONFIG_FILE) )
   {
-    INFO_LOG("Config .ini found! (%s)", PLUGIN_CONFIG_FILE);
+    INFO_LOG("Config .ini found! (%s)", PLUGIN_MENU_CONFIG_FILE);
   }
   #endif
 
@@ -6239,8 +6252,8 @@ int module_start(SceSize args UNUSED, void *argp UNUSED) {
   /// startup key combos
   #if CONFIG
   if( Control.BeingPressed(INPUT_SQUARE) ) { //delete config .ini file
-    sceIoRemove(PLUGIN_CONFIG_FILE);
-    INFO_LOG("> R-TRIGGER: '%s' deleted!", PLUGIN_CONFIG_FILE);
+    sceIoRemove(PLUGIN_MENU_CONFIG_FILE);
+    INFO_LOG("> R-TRIGGER: '%s' deleted!", PLUGIN_MENU_CONFIG_FILE);
   }
   #endif
 
@@ -6256,27 +6269,11 @@ int module_start(SceSize args UNUSED, void *argp UNUSED) {
 // On module unload / stop
 int module_stop(SceSize args UNUSED, void* argp UNUSED)
 {
-  free_alloc_mem_cdr();
   return 0;
-}
-
-extern void memdestroy();
-void free_alloc_mem_cdr()
-{
-  #if USERSCRIPTS
-  free_userscripts_array();
-  #endif
-
-  #if LANG
-  langTableFree(main_lang_table);
-  langFileTableFree(main_file_table);
-  #endif
-
-  memdestroy();
 }
 
 void _exit(int status UNUSED)
 {
   sceKernelExitGame();
-  for (;;) ; /* Should never return */
+  for (;;) ; // Should never return
 }
